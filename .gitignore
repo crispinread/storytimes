@@ -4,3 +4,4 @@ dist
 preview.html
 .DS_Store
 .env
+.wrangler
