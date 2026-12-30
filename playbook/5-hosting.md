@@ -7,13 +7,13 @@ summary: Some of these stories still hurt.
 ### Before
 
 - Ask if there's anything they don't want to be asked about, and keep that promise in the Q&A.
-- Ask whether the story can be shared or should stay in the room. It's shareable unless they say otherwise.
+- Settle in writing whether the story can be shared. See [filming and sharing](#filming-and-sharing).
 - Agree a signal they can give you if they want to stop.
 - Check they're not naming someone who hasn't agreed to it.
 
 ### During
 
-- If they'd rather talk than present, sit with them and ask the questions.
+- For a fireside chat, ask short questions and let silence do some of the work. "Take us to the day it went wrong" is a good place to start.
 - Tell the room at the start if the story stays there.
 - Give them a moment before opening the questions.
 

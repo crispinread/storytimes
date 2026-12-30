@@ -8,7 +8,7 @@ const parts = Object.entries(import.meta.glob('../../playbook/*.md', { eager: tr
   <p slot="intro" class="lead">How we run StoryTimes, written down so you can too. It's a first version and it'll grow as more people use it.</p>
   <section class="band"><div class="wrap">
     {parts.map(({ frontmatter, Content }) => (
-      <div class="guide">
+      <div class="guide" id={frontmatter.title.toLowerCase().replaceAll(' ', '-')}>
         <div><h2>{frontmatter.title}</h2><p>{frontmatter.summary}</p></div>
         <div class="prose"><Content /></div>
       </div>

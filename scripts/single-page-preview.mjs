@@ -24,6 +24,8 @@ ${link(part(home, /<footer class="site">[\s\S]*?<\/footer>/))}
 <script type="module">${script}</script>
 <script>{
 const show = () => {
+  const spot = document.getElementById(location.hash.slice(1));
+  if (spot && !spot.closest('main').hidden) return spot.scrollIntoView();
   const all = [...document.querySelectorAll('main')], id = location.hash.slice(1), to = all.find((m) => m.dataset.page === id) ?? all[0];
   all.forEach((m) => { m.hidden = m !== to; });
   document.querySelectorAll('nav a').forEach((a) => a.getAttribute('href') === '#' + to.dataset.page ? a.setAttribute('aria-current', 'page') : a.removeAttribute('aria-current'));

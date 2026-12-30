@@ -13,6 +13,16 @@ Look for established founders and leaders who've been at it long enough to have 
 
 You're after the story that makes someone in the room think "that's exactly what I'm going through right now". If it sounds like a company update, a pitch or a list of achievements, ask what went wrong along the way.
 
+### On the first call
+
+Find out:
+
+- What happened, in their words, and what it cost them
+- What they'd do differently
+- Who else is in the story, and whether they'd mind
+- Anything they can't talk about, such as legal, staff or investor matters
+- Whether they want to present or do a fireside chat
+
 ### Getting them ready
 
 1. Ask for a few sentences on the story and what someone would take from it.

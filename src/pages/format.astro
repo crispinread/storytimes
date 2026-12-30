@@ -16,7 +16,7 @@ const evening = [
   <section class="band"><div class="wrap two">
     <div class="stack"><h2>How the evening goes</h2>
       <p class="lead">It's an hour, start to finish. Everyone still has their evening ahead of them.</p>
-      <p>What's said can be shared, unless the storyteller asks for it to stay in the room.</p>
+      <p>The storyteller decides beforehand whether it can be shared or stays in the room.</p>
       <p>These are the Leeds times. Shift them to suit your place, and keep it to the hour.</p>
     </div>
     <ol class="clock">{evening.map(([t, text, main]) => <li class={main ? 'main' : undefined}><time>{t}</time><p>{text}</p></li>)}</ol>
