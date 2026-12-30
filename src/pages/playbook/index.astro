@@ -1,0 +1,65 @@
+---
+import Page from '../../layouts/Page.astro';
+import { domain, forms } from '../../data/site.js';
+// Pictures of the Canva templates, in public/kit. The templates themselves go to agreed chapters.
+const posters = [
+  ['poster-event', 'Poster for one event, with the date, storyteller and charity'],
+  ['poster-dates', 'Poster listing the year\'s dates'],
+  ['poster-storytellers', 'Poster asking for storytellers: Tell us about a time you failed'],
+];
+const posts = [
+  ['post-event', 'Post announcing an event'], ['post-storyteller', 'Post introducing the next storyteller'],
+  ['post-charity', 'Post introducing the charity'], ['post-dates', 'Post listing the year\'s dates'],
+  ['post-wanted', 'Post asking for storytellers'], ['post-tonight', 'Post with the running order for tonight'],
+  ['post-learned', 'Post quoting what the storyteller learned'], ['post-thanks', 'Post thanking everyone afterwards'],
+];
+const slides = [
+  ['slide-you', 'First slide: your name, company and one line that sets up the story'],
+  ['slide-path', 'Story slide with a wandering line'], ['slide-ups', 'Story slide with a line of ups and downs'],
+  ['slide-squiggle', 'Story slide with a tangle that straightens out'], ['slide-pivot', 'Story slide with a flat line that turns sharply upwards'],
+  ['slide-learned', 'Last slide: what you learned, in one sentence'],
+];
+const kit = [
+  { name: 'Posters and flyers', text: 'For the venue, the window and the noticeboard. Change the place, the date and the names, then print.', images: posters, size: [376, 532], cls: 'three' },
+  { name: 'Social posts', text: 'One for each thing you\'ll want to say, from announcing the night to thanking everyone after. The main ones come in portrait, square, story and landscape.', images: posts, size: [400, 500], cls: 'four' },
+  { name: 'Slides', text: 'The three-slide deck, with all seven story shapes. Your storyteller picks one and fills in the gaps.', images: slides, size: [596, 336], cls: 'three' },
+];
+---
+<Page title="Run StoryTimes where you live" description="Start a StoryTimes chapter and we'll share the playbook, the Canva templates and the brand, and help you set it all up." heading="Run StoryTimes where you live">
+  <Fragment slot="intro">
+    <p class="lead">You don't have to work it all out yourself. We've made the templates, written down how the evening runs, and we'll help you get set up.</p>
+    <div class="buttons"><a class="button" href={forms.chapter}>Start a chapter</a></div>
+  </Fragment>
+
+  <section class="band"><div class="wrap">
+    <h2>The Canva templates</h2>
+    <p class="lead">They're all made. You put your own details in.</p>
+    <div class="body">{kit.map(({ name, text, images, size, cls }) => (
+      <div class="guide">
+        <div><h3>{name}</h3><p>{text}</p></div>
+        <ul class={`kit ${cls}`}>{images.map(([file, alt]) => <li><img src={`/kit/${file}.webp`} alt={alt} width={size[0]} height={size[1]} loading="lazy" /></li>)}</ul>
+      </div>
+    ))}</div>
+  </div></section>
+
+  <section class="band navy"><div class="wrap">
+    <h2>And everything around them</h2>
+    <ul class="three steps body">
+      <li><h3>The playbook</h3><p>How to find storytellers and charities, pick a venue, run the night and look after someone telling a difficult story.</p></li>
+      <li><h3>The brand</h3><p>Colours, type and shapes, so it looks like StoryTimes from day one. <a href="/style/">See the style guide</a>.</p></li>
+      <li><h3>Your own page</h3><p>Your dates and next event at your own address, like <a href={`https://leeds.${domain}/`}>leeds.{domain}</a>.</p></li>
+      <li><h3>A prompt to set you up</h3><p>Paste it into Claude or ChatGPT and it'll walk you through the setup a step at a time, social accounts included. We're writing it now.</p></li>
+      <li><h3>Other organisers</h3><p>There'll be a group chat for everyone running a chapter, so you've always got someone to ask.</p></li>
+      <li><h3>Us</h3><p>We run the Leeds one. We'll help you get yours going and line up your first story.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="band"><div class="wrap two">
+    <div class="stack"><h2>What you bring</h2>
+      <p class="lead">It's one hour, one story and three slides. There isn't much to organise.</p>
+      <ul class="ticks"><li>A room for an hour</li><li>Someone with an honest story</li><li>A local charity</li><li>A pub nearby</li></ul></div>
+    <div class="stack"><h2>How it works</h2>
+      <ol class="clock count"><li><b>1</b><p>Tell us where you are and why you'd like to run one.</p></li><li><b>2</b><p>We have a chat and agree it together.</p></li><li><b>3</b><p>We share the playbook and the templates with you.</p></li><li><b>4</b><p>You set a date, and your page goes live.</p></li></ol>
+      <div class="buttons"><a class="button" href={forms.chapter}>Start a chapter</a></div></div>
+  </div></section>
+</Page>
