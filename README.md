@@ -28,7 +28,7 @@ This is the site for storytimes.uk, and everything you need to run one yourself.
 
 On Cloudflare, go to **Workers & Pages** and create a Worker from this repository. Set the build command to `npm run build` and the deploy command to `npx wrangler deploy`. `wrangler.jsonc` holds the rest of the settings.
 
-Then, in the Worker's **Domains** tab, add `storytimes.uk` and each chapter's address, such as `leeds.storytimes.uk`. `worker/index.js` shows the right chapter for each address. Once a chapter's address works, set `subdomainsLive` to `true` in `src/data/site.js`.
+Then, in the Worker's **Domains** tab, add `storytimes.uk` and each chapter's address, such as `leeds.storytimes.uk`. `worker/index.js` shows the right chapter for each address. Connect a chapter's address before you add its file, because links to it go live straight away.
 
 ## Before launch
 

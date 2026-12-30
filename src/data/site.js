@@ -1,5 +1,5 @@
 export const domain = 'storytimes.uk';
-// Turn this on once leeds.storytimes.uk is connected in Cloudflare.
-// Until then chapter links go to storytimes.uk/leeds/ so nothing is broken.
-export const subdomainsLive = false;
+// Chapter links go to each chapter's own address, such as leeds.storytimes.uk.
+// Connect a new chapter's address in Cloudflare before you add its file, or set this to false.
+export const subdomainsLive = true;
 export const chapterUrl = (slug) => (subdomainsLive ? `https://${slug}.${domain}/` : `/${slug}/`);
