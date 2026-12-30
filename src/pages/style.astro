@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import Shape from '../components/Shape.astro';
+import StorySlide from '../components/StorySlide.astro';
 import Todo from '../components/Todo.astro';
 import { shapes } from '../data/shapes.js';
 import { colours, fonts, sizes, contrast } from '../data/tokens.js';
@@ -13,7 +13,8 @@ const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' :
   <p slot="intro" class="lead">The colours, type and shapes here come from the same code as the rest of the site. Change a colour or typeface in <code>tokens.css</code> and this page changes with it.</p>
   <section class="band"><div class="wrap">
     <h2>Colour</h2>
-    <ul class="swatches body">{colours.map((c) => <li><i style={`background:var(--${c.id})`}></i><h3>{c.label}</h3><p><code>{c.value.toUpperCase()}</code></p><p class="small">{c.use}</p></li>)}</ul>
+    <p>Click a colour to copy its code.</p>
+    <ul class="swatches body">{colours.map((c) => <li><button type="button" data-copy={c.value.toUpperCase()} aria-label={`Copy ${c.label}, ${c.value.toUpperCase()}`}><i style={`background:var(--${c.id})`}></i><code>{c.value.toUpperCase()}</code></button><span class="copied" role="status"></span><h3>{c.label}</h3><p class="small">{c.use}</p></li>)}</ul>
     <h3 class="body">Which colours can carry text</h3>
     <ul class="pairs body">{pairs.map((p) => <li style={`background:var(--${p.b.id});color:var(--${p.t.id})`}><b>{p.t.label} on {p.b.label.toLowerCase()}</b><span style={p.n < 4.5 ? `display:inline-block;margin-top:.6rem;padding:.1rem .4rem;background:var(--navy);color:var(--cream)` : undefined}>{(Math.floor(p.n * 10) / 10).toFixed(1)} to 1. {verdict(p.n)}</span></li>)}</ul>
   </div></section>
@@ -34,8 +35,22 @@ const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' :
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Story shapes</h2>
-    <p>Navy line, orange moments. Four to six moments on each.</p>
-    <ul class="shapes body">{shapes.map((s) => <li><Shape shape={s} />{s.name}</li>)}</ul>
+    <p>Thick navy line, ringed orange moments and one corner piece. Four to six moments on each. Keep the rest clear for the storyteller's own words and pictures.</p>
+    <ul class="deck storydeck body">{shapes.map((s) => <li><StorySlide shape={s} /></li>)}</ul>
+  </div></section>
+  <section class="band steel"><div class="wrap two">
+    <div class="stack"><h2>Canva templates</h2>
+      <p class="lead">We have Canva templates for authorised chapters only.</p>
+      <p>That means people we've agreed can run a StoryTimes chapter. If you'd like to be one of them, tell us where you are.</p>
+      <div class="buttons"><a class="button" href="/chapters/#start">Start a chapter</a></div></div>
+    <ul class="ticks">
+      <li>Posters</li>
+      <li>Flyers</li>
+      <li>Social media</li>
+      <li>Banners</li>
+      <li>Profile icons</li>
+      <li>Slides</li>
+    </ul>
   </div></section>
   <section class="band ruled"><div class="wrap two">
     <div><h2>Buttons and labels</h2>
@@ -52,3 +67,18 @@ const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' :
       </ul></div>
   </div></section>
 </Page>
+<script>
+  const timers = new WeakMap<Element, number>();
+  let last = '';
+  document.querySelectorAll<HTMLButtonElement>('[data-copy]').forEach((button) => button.addEventListener('click', async () => {
+    const status = button.nextElementSibling!;
+    let message = 'Copied';
+    try { await navigator.clipboard.writeText(button.dataset.copy!); } catch { message = 'Copy failed'; }
+    // Some screen readers skip a message that matches the one before, so a repeat gets an invisible space.
+    if (message === last) message += '\u00A0';
+    last = message;
+    clearTimeout(timers.get(button));
+    status.textContent = message;
+    timers.set(button, window.setTimeout(() => { status.textContent = ''; }, 2000));
+  }));
+</script>

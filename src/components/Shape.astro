@@ -1,7 +1,0 @@
----
-const { shape, ink = 'var(--navy)' } = Astro.props;
----
-<svg viewBox="0 0 240 140" role="img" aria-label={`${shape.name}: ${shape.line}`}>
-  <path d={shape.d} fill="none" stroke={ink} stroke-width={shape.width ?? 7} stroke-linejoin="round" />
-  {shape.dots.map(([x, y]) => <circle cx={x} cy={y} r={shape.dot ?? 9} fill="var(--orange)" />)}
-</svg>
