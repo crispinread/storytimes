@@ -2,14 +2,14 @@
 
 A one-hour evening where one person tells an honest story about what worked, what didn't and what they learned, using three slides. A local charity gets five minutes. Then everyone goes to the pub.
 
-This is the site for storytimes.uk, and everything you need to run one yourself. To read the playbook here, open the [playbook](playbook) folder. For what you can copy, see [LICENSING.md](LICENSING.md).
+This is the site for storytimes.uk, open so you can copy it. If you'd like to run a StoryTimes chapter, [see what you get](https://storytimes.uk/playbook/): the playbook and Canva templates are shared with chapters we've agreed. For what you can copy, see [LICENSING.md](LICENSING.md).
 
 ## How it fits together
 
 | Page | Where it comes from |
 |---|---|
 | Main site, storytimes.uk | `src/pages` |
-| Playbook | One Markdown file per part, in `playbook` |
+| Playbook, the page about starting a chapter | `src/pages/playbook`, with pictures of the templates in `public/kit` |
 | Style guide | Reads `src/styles/tokens.css`, the same file the whole site uses |
 | Chapters, such as leeds.storytimes.uk | One file per chapter, in `src/chapters` |
 
