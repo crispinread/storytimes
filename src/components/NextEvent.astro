@@ -17,7 +17,8 @@ const event = chapter.lumaCalendar
       <dt>Where</dt><dd data-field="where">{event?.where}</dd>
     </dl>
     <div class="buttons">
-      <a class="button" data-book href={event?.url}>Book a place</a>
+      {/* Change this to "Book a place" once registration is open in Luma. */}
+      <a class="button" data-book href={event?.url}>See the event</a>
       {link && <a class="button" href={chapterUrl(chapter.slug)}>See the {chapter.name} page</a>}
     </div>
   </div>
