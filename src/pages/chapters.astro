@@ -3,7 +3,7 @@ import Page from '../layouts/Page.astro';
 import { chapters } from '../data/chapters.js';
 import { chapterUrl, domain, forms } from '../data/site.js';
 ---
-<Page title="StoryTimes chapters: find one near you" description="Where StoryTimes runs, and how to start a chapter where you live." heading="Chapters">
+<Page title="StoryTimes UK chapters: find one near you" description="Where StoryTimes runs, and how to start a chapter where you live." heading="Chapters">
   <p slot="intro" class="lead">Each chapter is run by local people. Same format, their own city.</p>
   <section class="band"><div class="wrap">
     <ul class="dates">{chapters.map((c) => <li><b><a href={chapterUrl(c.slug)}>{c.name}</a></b><span>{c.slug}.{domain}</span></li>)}</ul>

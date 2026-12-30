@@ -6,6 +6,7 @@ export const mailto = (subject) => `mailto:${email}?subject=${encodeURIComponent
 export const forms = {
   story: 'https://tally.so/r/M1Lryg',
   chapter: 'https://tally.so/r/laL0Zp',
+  charity: 'https://tally.so/r/8NGjo5',
 };
 // Chapter links go to each chapter's own address, such as leeds.storytimes.uk.
 // Connect a new chapter's address in Cloudflare before you add its file, or set this to false.
