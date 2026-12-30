@@ -8,4 +8,4 @@
 | The StoryTimes name, wordmark, poster artwork and photos | Kept back for chapters agreed with us. The press page has images you can use when writing about StoryTimes |
 | Fonts | Archivo Black and Work Sans, each under the SIL Open Font Licence |
 
-If you copy the site for your own event, change the name, swap the poster in `src/components/Poster.astro` and replace the files in `public/brand`.
+If you copy the site for your own event, change the name, and replace the files in `public/brand`, which include the poster and banner artwork.

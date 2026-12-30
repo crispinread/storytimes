@@ -5,6 +5,8 @@
   "finish": "6:30pm",
   "hosts": "Crispin and Kat",
   "intro": "The first StoryTimes. Five evenings in 2027, each on a third Thursday.",
+  "poster": "poster-leeds-web.webp",
+  "share": "share-leeds.jpg",
   "lumaCalendar": "cal-zxVM1zwlLAhaaGg",
   "events": [
     { "date": "2027-02-18", "venue": null, "speaker": null, "charity": null, "booking": "https://luma.com/yyhxxylm" },

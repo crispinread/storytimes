@@ -5,7 +5,9 @@ import { email, mailto } from '../data/site.js';
 const files = [
   ['wordmark-navy.png', 'Wordmark, navy'],
   ['wordmark-cream.png', 'Wordmark, cream', 'on-navy'],
-  ['poster.png', 'Poster artwork'],
+  ['poster.jpg', 'Poster artwork', '', 'poster-web.webp'],
+  ['poster-leeds.jpg', 'Poster artwork, Leeds', '', 'poster-leeds-web.webp'],
+  ['banner.jpg', 'Banner'],
 ];
 ---
 <Page title="StoryTimes press: founder stories about failure" description="What to say about StoryTimes, the facts, and images to download." heading="Press">
@@ -28,7 +30,7 @@ const files = [
   <section class="band"><div class="wrap">
     <h2>Images</h2>
     <p>Use these when you're writing about StoryTimes or listing an event. Leave the colours and proportions as they are.</p>
-    <ul class="files body">{files.map(([f, name, cls]) => <li class={cls}><img src={`/brand/${f}`} alt={name} /><a href={`/brand/${f}`} download>{name}</a></li>)}</ul>
+    <ul class="files body">{files.map(([f, name, cls, small = f]) => <li class={cls}><img src={`/brand/${small}`} alt={name} loading="lazy" /><a href={`/brand/${f}`} download>{name}</a></li>)}</ul>
     <p class="body"><Todo>Photos from real events go here, once everyone in them is happy</Todo></p>
   </div></section>
 </Page>

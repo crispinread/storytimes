@@ -9,7 +9,7 @@ const { chapter } = Astro.props;
 // An empty Luma calendar says "No upcoming events", so wait until one event has a booking link.
 const showLuma = chapter.lumaCalendar && chapter.events.some((e) => e.booking);
 ---
-<Page chapter={chapter.slug} title={`StoryTimes ${chapter.name}: founder stories about failure`} description={`Founder stories in ${chapter.name}. One honest story about failure, five minutes for a local charity, then the pub.`} heading={`StoryTimes ${chapter.name}`}>
+<Page chapter={chapter.slug} share={chapter.share} title={`StoryTimes ${chapter.name}: founder stories about failure`} description={`Founder stories in ${chapter.name}. One honest story about failure, five minutes for a local charity, then the pub.`} heading={`StoryTimes ${chapter.name}`}>
   <p slot="intro" class="lead">{chapter.intro}</p>
   <section class="band"><div class="wrap two">
     <div class="stack">
@@ -34,7 +34,8 @@ const showLuma = chapter.lumaCalendar && chapter.events.some((e) => e.booking);
     <ul class="dates body">{chapter.past.map((e) => <li><b>{e.speaker}</b><span>{day(e.date, { month: 'long', year: 'numeric' })}, with {e.charity}</span></li>)}</ul>
   </div></section>}
   <section class="band"><div class="wrap two">
-    <div class="stack"><h2>What to expect</h2><p>Doors at {chapter.doors}, finished by {chapter.finish}, then the pub. Your hosts are {chapter.hosts}.</p></div>
-    <div class="buttons"><a class="button" href="/format/">See how the evening goes</a></div>
+    <div class="stack"><h2>What to expect</h2><p>Doors at {chapter.doors}, finished by {chapter.finish}, then the pub. Your hosts are {chapter.hosts}.</p>
+      <div class="buttons"><a class="button" href="/format/">See how the evening goes</a></div></div>
+    {chapter.poster && <img class="chapterposter" src={`/brand/${chapter.poster}`} alt={`StoryTimes ${chapter.name} poster`} width="1400" height="1400" loading="lazy" />}
   </div></section>
 </Page>

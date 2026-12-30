@@ -3,7 +3,7 @@
 import { readFileSync, writeFileSync, readdirSync, existsSync } from 'node:fs';
 const pages = [['home', 'dist/index.html'], ...readdirSync('dist', { withFileTypes: true })
   .filter((d) => d.isDirectory() && existsSync(`dist/${d.name}/index.html`)).map((d) => [d.name, `dist/${d.name}/index.html`])];
-const link = (h) => h.replaceAll('href="https://storytimes.uk/"', 'href="#home"').replace(/(src|href)="(\/brand\/[^"]+\.png)"/g, (_, a, p) => `${a}="data:image/png;base64,${readFileSync('dist' + p).toString('base64')}"`).replace(/href="\/([\w-]*)\/?"/g, (_, p) => `href="#${p || 'home'}"`);
+const link = (h) => h.replaceAll('href="https://storytimes.uk/"', 'href="#home"').replace(/(src|href)="(\/brand\/[^"]+\.(png|jpg|webp))"/g, (_, a, p, x) => `${a}="data:image/${x === 'jpg' ? 'jpeg' : x};base64,${readFileSync('dist' + p).toString('base64')}"`).replace(/href="\/([\w-]*)\/?"/g, (_, p) => `href="#${p || 'home'}"`);
 const read = (f) => readFileSync(f, 'utf8');
 const home = read('dist/index.html');
 let css = [...home.matchAll(/<link rel="stylesheet" href="([^"]+)"/g)].map((m) => read('dist' + m[1])).join('\n')

@@ -19,7 +19,7 @@ This is the site for storytimes.uk, and everything you need to run one yourself.
 - **The contact address:** edit `email` in `src/data/site.js`. Every email link uses it.
 - **An event's venue, storyteller, charity or booking link:** edit the chapter's file and replace `null` with the detail in quotes.
 - **Show a Luma calendar:** in Luma, open the calendar, then **Settings > Embed**. Copy the ID that starts `cal-` and set it as `lumaCalendar` in the chapter's file. The calendar shows once at least one event in that file has a booking link. After that, new Luma events appear by themselves.
-- **Add a chapter:** copy `src/chapters/leeds.json` and change the details. Its page appears at `/slug/`.
+- **Add a chapter:** copy `src/chapters/leeds.json` and change the details. Its page appears at `/slug/`. Its `poster` and `share` images live in `public/brand`; leave both out to use the main ones.
 
 ## Run it
 

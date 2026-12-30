@@ -3,10 +3,9 @@ import '@fontsource/archivo-black/latin-400.css';
 import '@fontsource-variable/work-sans/wght.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
-import Corner from '../components/Corner.astro';
 import { domain, email } from '../data/site.js';
 // `chapter` is the slug on a chapter page, which lives at slug.storytimes.uk.
-const { title, description, heading, chapter } = Astro.props;
+const { title, description, heading, chapter, share = 'share.jpg' } = Astro.props;
 const canonical = chapter ? `https://${chapter}.${domain}/` : new URL(Astro.url.pathname, Astro.site).href;
 const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', 'Style guide'], ['/press/', 'Press'], ['/chapters/', 'Chapters']];
 ---
@@ -22,7 +21,7 @@ const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', '
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
-  <meta property="og:image" content={new URL('/brand/share.png', Astro.site).href}>
+  <meta property="og:image" content={new URL(`/brand/${share}`, Astro.site).href}>
   <meta name="twitter:card" content="summary_large_image">
   <!-- Remove this line at launch so search engines can list the site. -->
   <meta name="robots" content="noindex">
@@ -33,7 +32,7 @@ const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', '
     <nav aria-label="Main"><ul>{links.map(([href, text]) => <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{text}</a></li>)}</ul></nav>
   </div></header>
   <main>
-    {heading && <div class="band pagehead"><Corner /><div class="wrap"><h1>{heading}</h1><slot name="intro" /></div></div>}
+    {heading && <div class="band pagehead"><img class="corner" src="/brand/corner-web.webp" alt="" width="947" height="800" /><div class="wrap"><h1>{heading}</h1><slot name="intro" /></div></div>}
     <slot />
   </main>
   <footer class="site"><div class="wrap">

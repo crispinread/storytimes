@@ -1,6 +1,5 @@
 ---
 import Page from '../layouts/Page.astro';
-import Poster from '../components/Poster.astro';
 import Shape from '../components/Shape.astro';
 import Todo from '../components/Todo.astro';
 import { shapes } from '../data/shapes.js';
@@ -11,7 +10,7 @@ const pairs = [['navy', 'cream'], ['cream', 'navy'], ['cream', 'steel'], ['steel
 const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' : "Don't use for text");
 ---
 <Page title="StoryTimes style guide" description="The StoryTimes colours, type, shapes and components, read live from the site's own code." heading="Style guide">
-  <p slot="intro" class="lead">Everything here is drawn with the same code as the rest of the site. Change a colour or typeface in <code>tokens.css</code> and this page changes with it.</p>
+  <p slot="intro" class="lead">The colours, type and shapes here come from the same code as the rest of the site. Change a colour or typeface in <code>tokens.css</code> and this page changes with it.</p>
   <section class="band"><div class="wrap">
     <h2>Colour</h2>
     <ul class="swatches body">{colours.map((c) => <li><i style={`background:var(--${c.id})`}></i><h3>{c.label}</h3><p><code>{c.value.toUpperCase()}</code></p><p class="small">{c.use}</p></li>)}</ul>
@@ -31,7 +30,7 @@ const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' :
       <p>One word, capital S and capital T, set in Archivo Black. On posters it can stack over two lines in capitals.</p>
       <p>Angled type belongs on posters. On the website and slides, words stay straight and only the bars and wedges go diagonal.</p>
       <p><Todo>Wordmark is a starting point, not signed off</Todo></p></div>
-    <div class="posterbox"><Poster /></div>
+    <div class="posterbox"><img src="/brand/poster-web.webp" alt="StoryTimes set at an angle in heavy navy type, crossed by orange, navy and ochre bars" width="1400" height="1400" loading="lazy" /></div>
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Story shapes</h2>
@@ -47,7 +46,7 @@ const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' :
       <ul class="ticks body">
         <li>Say failure out loud. Don't soften it to learnings or challenges</li>
         <li>Real photos of real events. No stock and no AI-made people</li>
-        <li>Flat colour, thick bars, circles and wedges. No gradients or shadows</li>
+        <li>Flat colour, thick bars, circles and wedges. No gradients or shadows. Posters can have a worn print texture</li>
         <li>No Cyrillic lettering or Soviet references</li>
         <li>UK English, and it should sound like a person talking</li>
       </ul></div>
