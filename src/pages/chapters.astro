@@ -1,8 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
-import Todo from '../components/Todo.astro';
 import { chapters } from '../data/chapters.js';
-import { chapterUrl, domain } from '../data/site.js';
+import { chapterUrl, domain, mailto } from '../data/site.js';
 ---
 <Page title="StoryTimes chapters: founder stories near you" description="Where StoryTimes runs, and how to start a chapter where you live." heading="Chapters">
   <p slot="intro" class="lead">Each chapter is run by local people. Same format, their own city.</p>
@@ -17,7 +16,7 @@ import { chapterUrl, domain } from '../data/site.js';
       <li><h3>Have a chat</h3><p>We'll talk it through and agree it together.</p></li>
       <li><h3>Set a date</h3><p>Your page goes live at your own address, and we help you line up the first story.</p></li>
     </ol>
-    <p class="body"><Todo>Form to start a chapter goes here</Todo></p>
+    <div class="buttons body"><a class="button" href={mailto('Starting a chapter')}>Email us about a chapter</a></div>
   </div></section>
   <section class="band"><div class="wrap two">
     <div class="stack"><h2>Free to copy</h2><p>The code, the format and the playbook are open. Use them for your own event, change them and share them on.</p></div>

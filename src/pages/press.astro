@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import Todo from '../components/Todo.astro';
+import { email, mailto } from '../data/site.js';
 const files = [
   ['wordmark-navy.png', 'Wordmark, navy'],
   ['wordmark-cream.png', 'Wordmark, cream', 'on-navy'],
@@ -21,7 +22,7 @@ const files = [
       <dt>Run by</dt><dd>Crispin and Kat</dd>
       <dt>Chapters</dt><dd>Leeds, with five evenings in 2027</dd>
       <dt>Also seen at</dt><dd>Climb UK, July 2026, as Four Stories of Failure</dd>
-      <dt>Contact</dt><dd><Todo>Press contact address goes here</Todo></dd>
+      <dt>Contact</dt><dd><a href={mailto('Press')}>{email}</a></dd>
     </dl>
   </div></section>
   <section class="band"><div class="wrap">

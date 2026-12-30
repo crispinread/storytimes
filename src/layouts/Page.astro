@@ -4,8 +4,7 @@ import '@fontsource-variable/work-sans/wght.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import Corner from '../components/Corner.astro';
-import Todo from '../components/Todo.astro';
-import { domain } from '../data/site.js';
+import { domain, email } from '../data/site.js';
 // `chapter` is the slug on a chapter page, which lives at slug.storytimes.uk.
 const { title, description, heading, chapter } = Astro.props;
 const canonical = chapter ? `https://${chapter}.${domain}/` : new URL(Astro.url.pathname, Astro.site).href;
@@ -38,7 +37,7 @@ const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', '
     <slot />
   </main>
   <footer class="site"><div class="wrap">
-    <div><p class="lead">Who you are. Your story. What you learned.</p><p><Todo>Contact address goes here</Todo></p></div>
+    <div><p class="lead">Who you are. Your story. What you learned.</p><p><a href={`mailto:${email}`}>{email}</a></p></div>
     <ul><li><a href="https://github.com/crispinread/storytimes">Copy this site on GitHub</a></li><li><a href="/chapters/">Start a chapter</a></li></ul>
   </div></footer>
   <script>
