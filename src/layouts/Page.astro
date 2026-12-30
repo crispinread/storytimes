@@ -4,11 +4,14 @@ import '@fontsource-variable/work-sans/wght.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
 import SocialIcon from '../components/SocialIcon.astro';
-import { domain, socials } from '../data/site.js';
+import { domain, socials, chapterUrl } from '../data/site.js';
+import { chapters } from '../data/chapters.js';
 // `chapter` is the slug on a chapter page, which lives at slug.storytimes.uk.
 const { title, description, heading, chapter, share = 'share.jpg' } = Astro.props;
 const canonical = chapter ? `https://${chapter}.${domain}/` : new URL(Astro.url.pathname, Astro.site).href;
-const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', 'Style guide'], ['/press/', 'Press'], ['/chapters/', 'Chapters']];
+const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', 'Style guide'], ['/press/', 'Press']];
+const here = (href) => (Astro.url.pathname === href ? 'page' : undefined);
+const inChapters = chapter || here('/chapters/');
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -30,7 +33,16 @@ const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', '
 <body>
   <header class="site"><div class="wrap">
     <a class="wordmark" href={chapter ? `https://${domain}/` : '/'}>StoryTimes</a>
-    <nav aria-label="Main"><ul>{links.map(([href, text]) => <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{text}</a></li>)}</ul></nav>
+    <nav aria-label="Main"><ul>
+      {links.map(([href, text]) => <li><a href={href} aria-current={here(href)}>{text}</a></li>)}
+      <li>
+        <button type="button" class:list={['menubutton', { here: inChapters }]} popovertarget="chapters-menu">Chapters</button>
+        <ul id="chapters-menu" class="menu" popover>
+          {chapters.map((c) => <li><a href={chapterUrl(c.slug)} aria-current={chapter === c.slug ? 'page' : undefined}>{c.name}</a></li>)}
+          <li><a href="/chapters/" aria-current={here('/chapters/')}>All chapters</a></li>
+        </ul>
+      </li>
+    </ul></nav>
   </div></header>
   <main>
     {heading && <div class="band pagehead"><img class="corner" src="/brand/corner-web.webp" alt="" width="947" height="800" /><div class="wrap"><h1>{heading}</h1><slot name="intro" /></div></div>}
