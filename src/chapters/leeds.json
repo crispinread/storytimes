@@ -7,7 +7,7 @@
   "intro": "The first StoryTimes. Five evenings in 2027, each on a third Thursday.",
   "lumaCalendar": "cal-zxVM1zwlLAhaaGg",
   "events": [
-    { "date": "2027-02-18", "venue": null, "speaker": null, "charity": null, "booking": null },
+    { "date": "2027-02-18", "venue": null, "speaker": null, "charity": null, "booking": "https://luma.com/yyhxxylm" },
     { "date": "2027-04-15", "venue": null, "speaker": null, "charity": null, "booking": null },
     { "date": "2027-06-17", "venue": null, "speaker": null, "charity": null, "booking": null },
     { "date": "2027-09-16", "venue": null, "speaker": null, "charity": null, "booking": null },
