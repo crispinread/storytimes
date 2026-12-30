@@ -8,5 +8,7 @@
     "binding": "ASSETS",
     // Check the address first, so each chapter can have its own. Shared files skip that.
     "run_worker_first": ["/*", "!/_astro/*", "!/brand/*"]
-  }
+  },
+  // Lets Cloudflare make a preview copy of each pull request. It can stay empty.
+  "previews": {}
 }
