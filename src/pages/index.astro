@@ -1,0 +1,49 @@
+---
+import Page from '../layouts/Page.astro';
+import Poster from '../components/Poster.astro';
+import Shape from '../components/Shape.astro';
+import NextEvent from '../components/NextEvent.astro';
+import { shapes } from '../data/shapes.js';
+import { chapters } from '../data/chapters.js';
+const leeds = chapters.find((c) => c.slug === 'leeds');
+---
+<Page title="StoryTimes: founder stories about failure" description="A one-hour evening where a founder or leader tells an honest story about failure or a change of direction. See the format, or run one where you live.">
+  <section class="hero">
+    <div>
+      <h1>Founders telling the truth about failure</h1>
+      <p class="lead">StoryTimes is a one-hour evening. Someone who runs a business tells the story of a thing that went wrong, or a plan that had to change. They get three slides. A local charity gets five minutes. Then we all go to the pub.</p>
+      <div class="buttons"><a class="button" href="/format/">See the format</a><a class="button quiet" href="/chapters/">Find a chapter</a></div>
+    </div>
+    <div class="art"><Poster /></div>
+  </section>
+
+  <section class="band navy"><div class="wrap">
+    <h2>Three slides, and that's the lot</h2>
+    <p class="lead">It keeps things easy for people who've never spoken before, and it keeps the story at the front.</p>
+    <ol class="three slides body">
+      <li><b>Who you are</b><p>Your name, your company and one line that sets up the story.</p></li>
+      <li><b>Your story</b><Shape shape={shapes[3]} /></li>
+      <li><b>What you learned</b><p>One sentence for the room to take home, like "Growth that breaks your team isn't growth."</p></li>
+    </ol>
+  </div></section>
+
+  <section class="band"><div class="wrap">
+    <h2>You can run this yourself</h2>
+    <p class="lead">We've put everything we've learned out in the open. Take it, copy it and run one where you live.</p>
+    <ul class="three steps body">
+      <li><h3><a href="/playbook/">Playbook</a></h3><p>How to find storytellers and charities, pick a venue and run the night.</p></li>
+      <li><h3><a href="/style/">Style guide</a></h3><p>Colours, type, story shapes and the poster, all live from the code.</p></li>
+      <li><h3><a href="/press/">Press</a></h3><p>What to say about StoryTimes, with images you can download.</p></li>
+    </ul>
+  </div></section>
+
+  <section class="band ruled"><div class="wrap two">
+    <div class="stack">
+      <h2>Next up in Leeds</h2>
+      <p class="lead">Leeds is where StoryTimes started, and it's the only chapter so far.</p>
+      <p>If you'd like to be the second, we'd love to hear from you.</p>
+      <div class="buttons"><a class="button quiet" href="/chapters/">Start a chapter</a></div>
+    </div>
+    <NextEvent chapter={leeds} link />
+  </div></section>
+</Page>

@@ -1,0 +1,58 @@
+---
+import Page from '../layouts/Page.astro';
+import Shape from '../components/Shape.astro';
+import { shapes } from '../data/shapes.js';
+const evening = [
+  ['5:30', 'Doors. Grab a drink and say hello. No name tags or lanyards.'],
+  ['5:45', "Welcome. How it works, what else is on locally, who's on tonight and which pub we're going to."],
+  ['5:50', 'Five minutes from a local charity.'],
+  ['5:55', 'The story. One person, three slides, 20 to 25 minutes.', true],
+  ['6:20', 'Ten minutes of questions.'],
+  ['6:30', 'We finish on time and walk to the pub together.'],
+];
+---
+<Page title="The StoryTimes format: one founder story, three slides" description="How a StoryTimes evening works: the running order, the three slides, the seven story shapes and the charity slot." heading="One hour, one story, three slides">
+  <p slot="intro" class="lead">Every StoryTimes runs the same way, wherever it is. The format does a lot of the work, so the person telling the story doesn't have to.</p>
+  <section class="band"><div class="wrap two">
+    <div class="stack"><h2>How the evening goes</h2>
+      <p class="lead">It's an hour, start to finish. Everyone still has their evening ahead of them.</p>
+      <p>What's said can be shared, unless the storyteller asks for it to stay in the room.</p>
+      <p>These are the Leeds times. Shift them to suit your place, and keep it to the hour.</p>
+    </div>
+    <ol class="clock">{evening.map(([t, text, main]) => <li class={main ? 'main' : undefined}><time>{t}</time><p>{text}</p></li>)}</ol>
+  </div></section>
+  <section class="band navy"><div class="wrap">
+    <h2>The three slides</h2>
+    <ol class="three slides body">
+      <li><b>Who you are</b><p>Your name, your company and one line that sets up the story.</p></li>
+      <li><b>Your story</b><p>Pick a shape and choose four to six moments. The hosts build the slide.</p></li>
+      <li><b>What you learned</b><p>One sentence. It has to be true, and yours.</p></li>
+    </ol>
+    <p class="body">Anyone who'd rather not present can do it as a fireside chat. One of the hosts asks the questions and the slides stay up behind them.</p>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Seven story shapes</h2>
+    <p class="lead">Storytellers go with the one that matches how it went.</p>
+    <ul class="shapecards body">{shapes.map((s) => <li><Shape shape={s} /><div><h3>{s.name}</h3><p>{s.line}</p><p><strong>Good for:</strong> {s.good}</p><p><strong>Moments might be:</strong> {s.labels}.</p></div></li>)}</ul>
+    <p class="small">The Squiggle owes its idea to <a href="https://thedesignsquiggle.com">the Design Squiggle by Damien Newman</a>. This drawing is our own.</p>
+  </div></section>
+  <section class="band steel"><div class="wrap">
+    <h2>Five minutes for a local charity</h2>
+    <p>The room is full of people who can help with time, skills, money or an introduction.</p>
+    <ol class="three steps body">
+      <li><h3>Why you exist</h3><p>The human reason. Who started it and what gap it fills.</p></li>
+      <li><h3>What you're working on now</h3><p>One project, campaign or group of people you're trying to reach.</p></li>
+      <li><h3>How people can help</h3><p>Something specific that someone could say yes to that night.</p></li>
+    </ol>
+  </div></section>
+  <section class="band"><div class="wrap two">
+    <div class="stack"><h2>What stays the same everywhere</h2><p>Change the venue, the drinks and the day to suit your place. These bits make it a StoryTimes.</p></div>
+    <ul class="ticks">
+      <li>One honest story about failure or a change of direction</li>
+      <li>Three slides</li>
+      <li>Five minutes for a local charity</li>
+      <li>One hour, finished on time</li>
+      <li>Sponsors don't buy the stage</li>
+    </ul>
+  </div></section>
+</Page>

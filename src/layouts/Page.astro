@@ -1,0 +1,56 @@
+---
+import '@fontsource/archivo-black/latin-400.css';
+import '@fontsource-variable/work-sans/wght.css';
+import '../styles/tokens.css';
+import '../styles/site.css';
+import Corner from '../components/Corner.astro';
+import Todo from '../components/Todo.astro';
+import { domain } from '../data/site.js';
+// `chapter` is the slug on a chapter page, which lives at slug.storytimes.uk.
+const { title, description, heading, chapter } = Astro.props;
+const canonical = chapter ? `https://${chapter}.${domain}/` : new URL(Astro.url.pathname, Astro.site).href;
+const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', 'Style guide'], ['/press/', 'Press'], ['/chapters/', 'Chapters']];
+---
+<!doctype html>
+<html lang="en-GB">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>{title}</title>
+  <meta name="description" content={description}>
+  <link rel="canonical" href={canonical}>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:title" content={title}>
+  <meta property="og:description" content={description}>
+  <meta property="og:url" content={canonical}>
+  <meta property="og:image" content={new URL('/brand/share.png', Astro.site).href}>
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- Remove this line at launch so search engines can list the site. -->
+  <meta name="robots" content="noindex">
+</head>
+<body>
+  <header class="site"><div class="wrap">
+    <a class="wordmark" href={chapter ? `https://${domain}/` : '/'}>StoryTimes</a>
+    <nav aria-label="Main"><ul>{links.map(([href, text]) => <li><a href={href} aria-current={Astro.url.pathname === href ? 'page' : undefined}>{text}</a></li>)}</ul></nav>
+  </div></header>
+  <main>
+    {heading && <div class="band pagehead"><Corner /><div class="wrap"><h1>{heading}</h1><slot name="intro" /></div></div>}
+    <slot />
+  </main>
+  <footer class="site"><div class="wrap">
+    <div><p class="lead">Who you are. Your story. What you learned.</p><p><Todo>Contact address goes here</Todo></p></div>
+    <ul><li><a href="https://github.com/crispinread/storytimes">Copy this site on GitHub</a></li><li><a href="/chapters/">Start a chapter</a></li></ul>
+  </div></footer>
+  <script>
+    // Moves on to the next event by itself once a date has passed.
+    const d = new Date(), pad = (n: number) => String(n).padStart(2, '0');
+    const now = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
+    document.querySelectorAll('main').forEach((m) => {
+      const all = [...m.querySelectorAll<HTMLElement>('[data-next]')];
+      const next = all.find((e) => e.dataset.next! >= now) ?? all.at(-1);
+      all.forEach((e) => { e.hidden = e !== next; });
+      m.querySelectorAll<HTMLElement>('[data-date]').forEach((e) => e.classList.toggle('past', e.dataset.date! < now));
+    });
+  </script>
+</body>
+</html>

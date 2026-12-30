@@ -1,0 +1,28 @@
+/* The one place colours, type and spacing are set.
+   The site and the /style/ page both read this file, so a change here shows up in both.
+   The text in each trailing comment is what the /style/ page prints. */
+:root {
+  /* colours */
+  --navy: #1C345A; /* Navy | Text, big fields, thick bars */
+  --orange: #D46A43; /* Orange | Bars, wedges and large headings only */
+  --cream: #F4ECDF; /* Cream | The paper. Most of every page */
+  --steel: #395874; /* Steel blue | Second field, quieter text */
+  --ochre: #D59042; /* Ochre | Small doses. Marks things still to settle */
+
+  /* type */
+  --display: 'Archivo Black', 'Arial Black', sans-serif; /* Archivo Black | Headings, dates and the wordmark */
+  --body: 'Work Sans Variable', 'Work Sans', system-ui, sans-serif; /* Work Sans | Everything else, always set straight */
+
+  /* sizes */
+  --size-hero: clamp(2.3rem, 5.2vw, 4.1rem); /* Hero | One per page */
+  --size-title: clamp(1.75rem, 3.4vw, 2.7rem); /* Section title | Opens each band */
+  --size-sub: 1.3rem; /* Subheading | Inside a band */
+  --size-lead: 1.2rem; /* Lead | The first paragraph under a title */
+  --size-text: 1.0625rem; /* Body | Reading text */
+  --size-small: .9375rem; /* Small | Notes and labels. Nothing goes smaller */
+
+  /* layout */
+  --angle: -45deg;
+  --rule: 3px;
+  --page: 1200px;
+}

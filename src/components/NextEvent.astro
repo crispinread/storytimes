@@ -1,0 +1,23 @@
+---
+import Todo from './Todo.astro';
+import { day } from '../data/chapters.js';
+import { chapterUrl } from '../data/site.js';
+const { chapter, link = false } = Astro.props;
+const today = new Date().toISOString().slice(0, 10);
+const first = Math.max(0, chapter.events.findIndex((e) => e.date >= today));
+---
+{chapter.events.map((e, i) => (
+  <div class="next" data-next={e.date} hidden={i !== first}>
+    <h2>{day(e.date)}</h2>
+    <dl class="facts">
+      <dt>Time</dt><dd>{chapter.doors} to {chapter.finish}, then the pub</dd>
+      <dt>Where</dt><dd>{e.venue ?? <Todo>Venue in {chapter.name} to be confirmed</Todo>}</dd>
+      <dt>Storyteller</dt><dd>{e.speaker ?? <Todo>To be announced</Todo>}</dd>
+      <dt>Charity</dt><dd>{e.charity ?? <Todo>To be announced</Todo>}</dd>
+    </dl>
+    <div class="buttons">
+      {e.booking ? <a class="button" href={e.booking}>Book a place</a> : <Todo>Booking link goes here</Todo>}
+      {link && <a class="button" href={chapterUrl(chapter.slug)}>See the {chapter.name} page</a>}
+    </div>
+  </div>
+))}

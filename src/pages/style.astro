@@ -1,0 +1,55 @@
+---
+import Page from '../layouts/Page.astro';
+import Poster from '../components/Poster.astro';
+import Shape from '../components/Shape.astro';
+import Todo from '../components/Todo.astro';
+import { shapes } from '../data/shapes.js';
+import { colours, fonts, sizes, contrast } from '../data/tokens.js';
+const get = (id) => colours.find((c) => c.id === id);
+const pairs = [['navy', 'cream'], ['cream', 'navy'], ['cream', 'steel'], ['steel', 'cream'], ['navy', 'ochre'], ['orange', 'cream'], ['navy', 'orange'], ['cream', 'orange'], ['ochre', 'cream']]
+  .map(([t, b]) => ({ t: get(t), b: get(b), n: contrast(get(t).value, get(b).value) }));
+const verdict = (n) => (n >= 4.5 ? 'Any text' : n >= 3 ? 'Large headings only' : "Don't use for text");
+---
+<Page title="StoryTimes style guide" description="The StoryTimes colours, type, shapes and components, read live from the site's own code." heading="Style guide">
+  <p slot="intro" class="lead">Everything here is drawn with the same code as the rest of the site. Change a colour or typeface in <code>tokens.css</code> and this page changes with it.</p>
+  <section class="band"><div class="wrap">
+    <h2>Colour</h2>
+    <ul class="swatches body">{colours.map((c) => <li><i style={`background:var(--${c.id})`}></i><h3>{c.label}</h3><p><code>{c.value.toUpperCase()}</code></p><p class="small">{c.use}</p></li>)}</ul>
+    <h3 class="body">Which colours can carry text</h3>
+    <ul class="pairs body">{pairs.map((p) => <li style={`background:var(--${p.b.id});color:var(--${p.t.id})`}><b>{p.t.label} on {p.b.label.toLowerCase()}</b><span style={p.n < 4.5 ? `display:inline-block;margin-top:.6rem;padding:.1rem .4rem;background:var(--navy);color:var(--cream)` : undefined}>{(Math.floor(p.n * 10) / 10).toFixed(1)} to 1. {verdict(p.n)}</span></li>)}</ul>
+  </div></section>
+  <section class="band ruled"><div class="wrap">
+    <h2>Type</h2>
+    <ul class="spec body">
+      {fonts.map((f) => <li><span><strong>{f.label}</strong><br />{f.use}</span><span style={`font-family:var(--${f.id});font-size:clamp(1.5rem,3.6vw,2.6rem);line-height:1.15`}>Who you are. Your story. What you learned.</span></li>)}
+      {sizes.map((s) => <li><span><strong>{s.label}</strong><br /><span class="small">{s.use}</span></span><span style={`font-size:var(--${s.id});line-height:1.15;font-family:var(--${['size-hero', 'size-title', 'size-sub'].includes(s.id) ? 'display' : 'body'})`}>The year it all went wrong</span></li>)}
+    </ul>
+  </div></section>
+  <section class="band navy"><div class="wrap two">
+    <div class="stack"><h2>Name and poster</h2>
+      <p class="wordmark">StoryTimes</p>
+      <p>One word, capital S and capital T, set in Archivo Black. On posters it can stack over two lines in capitals.</p>
+      <p>Angled type belongs on posters. On the website and slides, words stay straight and only the bars and wedges go diagonal.</p>
+      <p><Todo>Wordmark is a starting point, not signed off</Todo></p></div>
+    <div class="posterbox"><Poster /></div>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Story shapes</h2>
+    <p>Navy line, orange moments. Four to six moments on each.</p>
+    <ul class="shapes body">{shapes.map((s) => <li><Shape shape={s} />{s.name}</li>)}</ul>
+  </div></section>
+  <section class="band ruled"><div class="wrap two">
+    <div><h2>Buttons and labels</h2>
+      <div class="buttons"><a class="button" href="/style/">Main button</a><a class="button quiet" href="/style/">Second button</a></div>
+      <p class="body"><Todo>Still to settle</Todo></p>
+      <p>The ochre label marks anything unfinished. None should be left at launch.</p></div>
+    <div><h2>House rules</h2>
+      <ul class="ticks body">
+        <li>Say failure out loud. Don't soften it to learnings or challenges</li>
+        <li>Real photos of real events. No stock and no AI-made people</li>
+        <li>Flat colour, thick bars, circles and wedges. No gradients or shadows</li>
+        <li>No Cyrillic lettering or Soviet references</li>
+        <li>UK English, and it should sound like a person talking</li>
+      </ul></div>
+  </div></section>
+</Page>

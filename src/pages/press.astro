@@ -1,0 +1,33 @@
+---
+import Page from '../layouts/Page.astro';
+import Todo from '../components/Todo.astro';
+const files = [
+  ['wordmark-navy.png', 'Wordmark, navy'],
+  ['wordmark-cream.png', 'Wordmark, cream', 'on-navy'],
+  ['poster.png', 'Poster artwork'],
+];
+---
+<Page title="StoryTimes press: founder stories about failure" description="What to say about StoryTimes, the facts, and images to download." heading="Press">
+  <p slot="intro" class="lead">Everything you need to write about StoryTimes or put it in a listing. Copy the words as they are, or cut them down.</p>
+  <section class="band"><div class="wrap two">
+    <div class="stack"><h2>In one line</h2><p class="lead">StoryTimes is a one-hour evening where a founder or leader tells an honest story about failure, using three slides.</p></div>
+    <div class="stack"><h2>In a paragraph</h2><p>StoryTimes is a one-hour evening where an established founder or leader tells an honest story about something that went wrong or changed direction. They get three slides: who you are, your story, what you learned. A local charity gets five minutes, and then everyone goes to the pub. It started in Leeds in 2026, and the whole format is free for anyone to copy and run where they live.</p></div>
+  </div></section>
+  <section class="band navy"><div class="wrap">
+    <h2>The facts</h2>
+    <dl class="facts">
+      <dt>Name</dt><dd>StoryTimes. One word, capital S and capital T</dd>
+      <dt>Started</dt><dd>Leeds, February 2026</dd>
+      <dt>Run by</dt><dd>Crispin and Kat</dd>
+      <dt>Chapters</dt><dd>Leeds, with five evenings in 2027</dd>
+      <dt>Also seen at</dt><dd>Climb UK, July 2026, as Four Stories of Failure</dd>
+      <dt>Contact</dt><dd><Todo>Press contact address goes here</Todo></dd>
+    </dl>
+  </div></section>
+  <section class="band"><div class="wrap">
+    <h2>Images</h2>
+    <p>Use these when you're writing about StoryTimes or listing an event. Leave the colours and proportions as they are.</p>
+    <ul class="files body">{files.map(([f, name, cls]) => <li class={cls}><img src={`/brand/${f}`} alt={name} /><a href={`/brand/${f}`} download>{name}</a></li>)}</ul>
+    <p class="body"><Todo>Photos from real events go here, once everyone in them is happy</Todo></p>
+  </div></section>
+</Page>

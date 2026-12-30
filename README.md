@@ -1,0 +1,34 @@
+# StoryTimes
+
+A one-hour evening where a founder or leader tells an honest story about failure, using three slides. A local charity gets five minutes. Then everyone goes to the pub.
+
+This is the site for storytimes.uk, and everything you need to run one yourself. To read the playbook here, open the [playbook](playbook) folder. For what you can copy, see [LICENSING.md](LICENSING.md).
+
+## How it fits together
+
+| Page | Where it comes from |
+|---|---|
+| Main site, storytimes.uk | `src/pages` |
+| Playbook | One Markdown file per part, in `playbook` |
+| Style guide | Reads `src/styles/tokens.css`, the same file the whole site uses |
+| Chapters, such as leeds.storytimes.uk | One file per chapter, in `src/chapters` |
+
+## Change things
+
+- **Colours, type and sizes:** edit `src/styles/tokens.css`. The site and the style guide both change.
+- **An event's venue, storyteller, charity or booking link:** edit the chapter's file and replace `null` with the detail in quotes.
+- **Show a Luma calendar:** in Luma, open the calendar, then **Settings > Embed**. Copy the ID that starts `cal-` and set it as `lumaCalendar` in the chapter's file. New events then appear by themselves.
+- **Add a chapter:** copy `src/chapters/leeds.json` and change the details. Its page appears at `/slug/`.
+
+## Run it
+
+`npm install`, then `npm run dev`. `npm run build` writes the site to `dist`.
+
+## Put it online
+
+On Cloudflare Pages, connect this repository, set the build command to `npm run build` and the output folder to `dist`. Then add `storytimes.uk` and each chapter's address, such as `leeds.storytimes.uk`, as custom domains on the same project. `functions/_middleware.js` shows the right chapter for each address. Once a chapter's address works, set `subdomainsLive` to `true` in `src/data/site.js`.
+
+## Before launch
+
+- Search for `<Todo` and `class="todo"`, and settle each one.
+- Remove the `noindex` line in `src/layouts/Page.astro`.

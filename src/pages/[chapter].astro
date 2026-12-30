@@ -1,0 +1,37 @@
+---
+import Page from '../layouts/Page.astro';
+import NextEvent from '../components/NextEvent.astro';
+import Todo from '../components/Todo.astro';
+import { chapters, day } from '../data/chapters.js';
+export const getStaticPaths = () => chapters.map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }));
+const { chapter } = Astro.props;
+---
+<Page chapter={chapter.slug} title={`StoryTimes ${chapter.name}: founder stories about failure`} description={`Founder stories in ${chapter.name}. One honest story about failure, five minutes for a local charity, then the pub.`} heading={`StoryTimes ${chapter.name}`}>
+  <p slot="intro" class="lead">{chapter.intro}</p>
+  <section class="band"><div class="wrap two">
+    <div class="stack">
+      {chapter.lumaCalendar
+        ? <Fragment><h2>Next event</h2><iframe class="luma" src={`https://luma.com/embed/calendar/${chapter.lumaCalendar}/events?lt=light`} title={`StoryTimes ${chapter.name} events`} loading="lazy"></iframe></Fragment>
+        : <Fragment><NextEvent chapter={chapter} /><p><Todo>This box becomes the live Luma calendar once there is one</Todo></p></Fragment>}
+    </div>
+    <div><h2>2027 dates</h2>
+      <ul class="dates body">{chapter.events.map((e) => <li data-date={e.date}><b>{day(e.date)}</b><span>{chapter.doors}</span></li>)}</ul>
+    </div>
+  </div></section>
+  <section class="band navy"><div class="wrap two">
+    <div class="stack"><h2>Tell your story</h2>
+      <p>You don't need a big name or any practice at speaking. You get three slides, 20 to 25 minutes and plenty of help. Tell us in a few sentences what your story is and what someone would take from it.</p>
+      <p><Todo>Storyteller form goes here</Todo></p></div>
+    <div class="stack"><h2>Put a charity forward</h2>
+      <p>We look for small charities in and around {chapter.name}. It can be your own, or one you think more people should know about.</p>
+      <p><Todo>Charity form goes here</Todo></p></div>
+  </div></section>
+  {chapter.past.length > 0 && <section class="band"><div class="wrap">
+    <h2>Who's told a story so far</h2>
+    <ul class="dates body">{chapter.past.map((e) => <li><b>{e.speaker}</b><span>{day(e.date, { month: 'long', year: 'numeric' })}, with {e.charity}</span></li>)}</ul>
+  </div></section>}
+  <section class="band"><div class="wrap two">
+    <div class="stack"><h2>What to expect</h2><p>Doors at {chapter.doors}, finished by {chapter.finish}, then the pub. Your hosts are {chapter.hosts}.</p></div>
+    <div class="buttons"><a class="button" href="/format/">See how the evening goes</a></div>
+  </div></section>
+</Page>
