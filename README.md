@@ -1,6 +1,6 @@
 # StoryTimes
 
-A one-hour evening where a founder or leader tells an honest story about failure, using three slides. A local charity gets five minutes. Then everyone goes to the pub.
+A one-hour evening where one person tells an honest story about what worked, what didn't and what they learned, using three slides. A local charity gets five minutes. Then everyone goes to the pub.
 
 This is the site for storytimes.uk, and everything you need to run one yourself. To read the playbook here, open the [playbook](playbook) folder. For what you can copy, see [LICENSING.md](LICENSING.md).
 

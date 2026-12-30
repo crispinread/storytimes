@@ -4,7 +4,7 @@ export const shapes = [
   { name: 'The Timeline', d: 'M16 70H224', dots: [[30,70],[84,70],[148,70],[210,70]],
     line: 'The moments, in order.', good: 'One episode: a crisis, a launch, a single decision.', labels: 'Day one, first real customer, the phone call that changed things, where we are now' },
   { name: 'The Meandering Path', d: 'M18 116C40 20 92 10 100 62S56 134 118 122S140 30 176 46S196 92 222 24', dots: [[18,116],[100,62],[118,122],[176,46],[222,24]],
-    line: 'A wandering route that gets somewhere.', good: 'Founders who came from somewhere unexpected.', labels: 'Where I started, the wrong turn, met the right person, here now' },
+    line: 'A wandering route that gets somewhere.', good: 'People who came from somewhere unexpected.', labels: 'Where I started, the wrong turn, met the right person, here now' },
   { name: 'The Plateau Steps', d: 'M14 120H68V88H122V56H176V24H226', dots: [[68,120],[122,88],[176,56],[226,24]],
     line: 'Growth in bursts, long flat bits between.', good: 'Businesses that moved because of one hire, deal or lucky break.', labels: 'Early plateau, first step change, stuck again, the catalyst' },
   { name: 'The Ups and Downs', d: 'M14 84C34 84 40 22 62 22S88 120 112 120S138 38 158 38S180 100 194 100S212 34 226 20', dots: [[62,22],[112,120],[158,38],[194,100],[226,20]],

@@ -5,19 +5,19 @@ import NextEvent from '../components/NextEvent.astro';
 import { chapters } from '../data/chapters.js';
 const leeds = chapters.find((c) => c.slug === 'leeds');
 ---
-<Page title="StoryTimes: founder stories about failure" description="A one-hour evening where a founder or leader tells an honest story about failure or a change of direction. See the format, or run one where you live.">
+<Page title="StoryTimes: what worked, what didn't, what we learned" description="An hour of learning from each other. One person tells an honest story about something they tried, you ask the questions, then we all go to the pub.">
   <section class="hero">
     <div>
-      <h1>Founders telling the truth about failure</h1>
-      <p class="lead">StoryTimes is a one-hour evening. Someone who runs a business tells the story of a thing that went wrong, or a plan that had to change. They get three slides. A local charity gets five minutes. Then we all go to the pub.</p>
-      <div class="buttons"><a class="button" href="/chapters/">Find a chapter near you</a><a class="button quiet" href="/chapters/#start">Start a chapter</a></div>
+      <h1>What worked, what didn't, what we learned</h1>
+      <p class="lead">StoryTimes is an hour of learning from each other. One person tells the room about something they tried, good bits and bad. You get to ask what you'd want to know before trying it yourself. Then we all go to the pub.</p>
+      <div class="buttons"><a class="button" href="#next">See the next event</a><a class="button quiet" href="/chapters/#start">Start a chapter</a></div>
     </div>
     <div class="art"><img src="/brand/poster-web.webp" alt="StoryTimes set at an angle in heavy navy type, crossed by orange, navy and ochre bars" width="1400" height="1400" /></div>
   </section>
 
   <section class="band navy"><div class="wrap">
     <h2>Three slides, and that's the lot</h2>
-    <p class="lead">It keeps things easy for people who've never spoken before, and it keeps the story at the front.</p>
+    <p class="lead">It keeps things easy for people who've never spoken before, and it keeps the story at the front. We celebrate the failures too. That's often where the best learning is.</p>
     <ThreeSlides />
     <div class="more"><p class="lead">Want to know more? The format page has all seven story slides and how the evening runs.</p><a class="button" href="/format/">See the format</a></div>
   </div></section>
@@ -33,11 +33,12 @@ const leeds = chapters.find((c) => c.slug === 'leeds');
     <div class="buttons"><a class="button" href="/playbook/">Read the playbook</a><a class="button quiet" href="/chapters/#start">Start a chapter</a></div>
   </div></section>
 
-  <section class="band ruled"><div class="wrap two">
+  <section class="band ruled" id="next"><div class="wrap two">
     <div class="stack">
       <h2>Next up in Leeds</h2>
       <p class="lead">Leeds is where StoryTimes started, and it's the only chapter so far.</p>
-      <p>If you'd like to be the second, we'd love to hear from you.</p>
+      <p>There's one story, time for questions, and five minutes for a local charity to tell you what they do and how you can help.</p>
+      <p>If you'd like to run the second chapter, we'd love to hear from you.</p>
       <div class="buttons"><a class="button quiet" href="/chapters/#start">Start a chapter</a></div>
     </div>
     <NextEvent chapter={leeds} link />
