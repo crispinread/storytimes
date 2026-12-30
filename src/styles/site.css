@@ -56,20 +56,17 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .pagehead .wrap{position:relative;padding-right:min(34%,380px)}
 .pagehead .corner{position:absolute;right:0;top:0;height:100%;width:min(34%,440px);object-fit:cover;object-position:100% 50%}
 
-.slides li{background:var(--cream);color:var(--navy);aspect-ratio:16/10;padding:1.2rem;display:flex;flex-direction:column;justify-content:space-between;overflow:hidden}
-.slides svg{width:100%;flex:1;min-height:0;margin-top:.5rem}
-.slides b{font:400 clamp(1.1rem,1.9vw,1.5rem)/1.12 var(--display)}
-.slides p{line-height:1.35}
 .deck .slide{position:relative;background:var(--cream);color:var(--navy);aspect-ratio:16/10;overflow:hidden}
 .deck h3{position:relative;z-index:1;padding:1.1rem 1.2rem;font-size:clamp(1.1rem,1.9vw,1.5rem)}
 .deck svg{position:absolute;inset:0;width:100%;height:100%}
 .deck li>p{margin-top:.9rem}
+.storydeck{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,300px),1fr));gap:2.6rem 1.25rem}
+.storydeck .slide{border:var(--rule) solid var(--navy)}
+.storydeck .slide+p{font-weight:700}
+.storydeck li>p+p{margin-top:.5rem;font-size:var(--size-small)}
 .more{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:1.2rem 2rem;margin-top:2.4rem}
 .shapes{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:1rem}
 .shapes li{border-top:var(--rule) solid var(--navy);padding-top:.7rem;font-weight:600;line-height:1.25;font-size:var(--size-small)}
-.shapecards{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:0 clamp(2rem,5vw,4.5rem)}
-.shapecards li{display:grid;grid-template-columns:minmax(0,190px) minmax(0,1fr);gap:1.4rem;border-top:var(--rule) solid var(--navy);padding:1.4rem 0 1.8rem}
-.shapecards p{font-size:var(--size-small)}
 .dates li{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;border-top:2px solid currentColor;padding:.75rem 0}
 .dates b{font:400 1.35rem/1.1 var(--display)}
 .dates span{flex:none}
@@ -82,8 +79,8 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .facts dt{font-weight:650}.facts dd{margin:0}
 .clock li{display:grid;grid-template-columns:5.6rem minmax(0,1fr);gap:1rem;border-top:var(--rule) solid var(--navy);padding:1rem 0}
 .clock time{font:400 1.6rem/1.05 var(--display)}
-.clock .main{background:var(--orange);margin-inline:-1rem;padding-inline:1rem}
-.clock .main p{font-size:1.2rem;font-weight:650;line-height:1.35}
+.clock .main{background:var(--orange);color:var(--cream);margin-inline:-1rem;padding-inline:1rem}
+.clock .main p{font-size:1.3rem;font-weight:700;line-height:1.35}
 .ticks li{padding:.7rem 0 .7rem 2rem;border-top:2px solid currentColor;position:relative}
 .ticks li::before{content:'';position:absolute;left:.2rem;top:1.15rem;width:.75rem;height:.75rem;background:var(--orange);rotate:45deg}
 .steps li{border-top:12px solid var(--orange);padding-top:1rem}
@@ -98,18 +95,17 @@ footer.site .wrap{display:flex;flex-wrap:wrap;justify-content:space-between;gap:
 .spec span{overflow-wrap:anywhere}
 code{font-size:.95em;overflow-wrap:anywhere}
 
-@media(max-width:1000px){.shapes{grid-template-columns:repeat(4,minmax(0,1fr))}.shapecards{grid-template-columns:minmax(0,1fr)}}
-@media(max-width:1000px){.slides li{aspect-ratio:auto}.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .art{height:min(88vw,600px)}}
+@media(max-width:1000px){.shapes{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1000px){.hero{grid-template-columns:minmax(0,1fr);min-height:0}.hero .art{height:min(88vw,600px)}}
 @media(max-width:760px){
  .two,.three{grid-template-columns:minmax(0,1fr)}
  .shapes,.swatches{grid-template-columns:repeat(2,minmax(0,1fr))}
- .slides li{aspect-ratio:auto;gap:.6rem}.slides svg{max-height:170px}
  .swatches i{height:90px}
  .pagehead .wrap{padding-right:25%}.pagehead .corner{width:34%;height:auto;clip-path:polygon(0 0,100% 0,100% 100%)}
 }
 @media(max-width:480px){
  nav ul{gap:0 1.1rem}
- .shapecards li,.spec li{grid-template-columns:minmax(0,1fr)}.shapecards svg{max-width:210px}
+ .spec li{grid-template-columns:minmax(0,1fr)}
  .facts{grid-template-columns:minmax(0,1fr);gap:.1rem}.facts dd{margin-bottom:.8rem}
 }
 

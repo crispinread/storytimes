@@ -1,6 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
-import Shape from '../components/Shape.astro';
+import ThreeSlides from '../components/ThreeSlides.astro';
+import StorySlide from '../components/StorySlide.astro';
 import { shapes } from '../data/shapes.js';
 const evening = [
   ['5:30', 'Doors. Grab a drink and say hello. No name tags or lanyards.'],
@@ -23,18 +24,14 @@ const evening = [
   </div></section>
   <section class="band navy"><div class="wrap">
     <h2>The three slides</h2>
-    <ol class="three slides body">
-      <li><b>Who you are</b><p>Your name, your company and one line that sets up the story.</p></li>
-      <li><b>Your story</b><p>Pick a shape and choose four to six moments. The hosts build the slide.</p></li>
-      <li><b>What you learned</b><p>One sentence. It has to be true, and yours.</p></li>
-    </ol>
+    <ThreeSlides />
     <p class="body">Anyone who'd rather not present can do it as a fireside chat. One of the hosts asks the questions and the slides stay up behind them.</p>
   </div></section>
   <section class="band"><div class="wrap">
     <h2>Seven story shapes</h2>
     <p class="lead">Storytellers go with the one that matches how it went.</p>
-    <ul class="shapecards body">{shapes.map((s) => <li><Shape shape={s} /><div><h3>{s.name}</h3><p>{s.line}</p><p><strong>Good for:</strong> {s.good}</p><p><strong>Moments might be:</strong> {s.labels}.</p></div></li>)}</ul>
-    <p class="small">The Squiggle owes its idea to <a href="https://thedesignsquiggle.com">the Design Squiggle by Damien Newman</a>. This drawing is our own.</p>
+    <ul class="deck storydeck body">{shapes.map((s) => <li><StorySlide shape={s} /><p>{s.line}</p><p><strong>Good for:</strong> {s.good}</p><p><strong>Moments might be:</strong> {s.labels}.</p></li>)}</ul>
+    <p class="small body">The Squiggle owes its idea to <a href="https://thedesignsquiggle.com">the Design Squiggle by Damien Newman</a>. This drawing is our own.</p>
   </div></section>
   <section class="band steel"><div class="wrap">
     <h2>Five minutes for a local charity</h2>
