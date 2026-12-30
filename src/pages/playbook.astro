@@ -4,7 +4,7 @@ import Todo from '../components/Todo.astro';
 // Each part is a Markdown file in /playbook, so anyone can read or copy it on GitHub.
 const parts = Object.entries(import.meta.glob('../../playbook/*.md', { eager: true })).sort(([a], [b]) => a.localeCompare(b)).map(([, m]) => m);
 ---
-<Page title="The StoryTimes playbook: run a founder story night" description="How to find storytellers and charities, pick a venue, run the night and look after someone telling a difficult story." heading="The playbook">
+<Page title="The StoryTimes playbook: run your own evening" description="How to find storytellers and charities, pick a venue, run the night and look after someone telling a difficult story." heading="The playbook">
   <p slot="intro" class="lead">How we run StoryTimes, written down so you can too. It's a first version and it'll grow as more people use it.</p>
   <section class="band"><div class="wrap">
     {parts.map(({ frontmatter, Content }) => (
