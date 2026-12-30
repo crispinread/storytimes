@@ -1,6 +1,6 @@
 ---
 import Page from '../layouts/Page.astro';
-import SlideArt from '../components/SlideArt.astro';
+import ThreeSlides from '../components/ThreeSlides.astro';
 import NextEvent from '../components/NextEvent.astro';
 import { chapters } from '../data/chapters.js';
 const leeds = chapters.find((c) => c.slug === 'leeds');
@@ -18,11 +18,7 @@ const leeds = chapters.find((c) => c.slug === 'leeds');
   <section class="band navy"><div class="wrap">
     <h2>Three slides, and that's the lot</h2>
     <p class="lead">It keeps things easy for people who've never spoken before, and it keeps the story at the front.</p>
-    <ol class="three deck body">
-      <li><div class="slide"><h3>Who you are</h3><SlideArt name="hello" /></div><p>Your name, your company and one line that sets up the story.</p></li>
-      <li><div class="slide"><h3>Your story</h3><SlideArt name="story" /></div><p>Pick one of our seven standard slides, add your own words or pictures, and tell the story your way.</p></li>
-      <li><div class="slide"><h3>What you learned</h3><SlideArt name="learned" /></div><p>One sentence for the room to take home, like "Growth that breaks your team isn't growth."</p></li>
-    </ol>
+    <ThreeSlides />
     <div class="more"><p class="lead">Want to know more? The format page has all seven story slides and how the evening runs.</p><a class="button" href="/format/">See the format</a></div>
   </div></section>
 

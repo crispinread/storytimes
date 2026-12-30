@@ -1,0 +1,28 @@
+---
+// One of the seven story slides: the shape from shapes.js, drawn on a slide in the poster's style.
+// The rest stays empty, because storytellers add their own words and pictures.
+const { shape } = Astro.props;
+// Extra line that carries a shape off the slide's edge, how thick to draw it, and which corner piece it gets.
+const looks = {
+  'The Timeline': { run: 'M-40 70H280', corner: 'sun' },
+  'The Meandering Path': { width: 10, corner: 'ring' },
+  'The Plateau Steps': { run: 'M-40 120H16M224 24H280', corner: 'bar' },
+  'The Ups and Downs': { run: 'M-40 84H16', width: 10, corner: 'ring' },
+  'The Squiggle': { run: 'M224 70H280', width: 4.8, corner: 'bar' },
+  'The Dunning-Kruger': { run: 'M-40 122H16', width: 10, corner: 'sun' },
+  'The Pivot': { run: 'M-40 112H16', corner: 'bar' },
+};
+const { run = '', width = 11, corner } = looks[shape.name];
+---
+<div class="slide">
+  <h3>{shape.name}</h3>
+  <svg viewBox="0 0 320 200" preserveAspectRatio="xMidYMid slice" role="img" aria-label={`${shape.name}: ${shape.line}`}>
+    {corner === 'sun' && <circle cx="320" cy="200" r="46" fill="var(--ochre)" />}
+    {corner === 'bar' && <path d="M262 200L320 142V170L290 200Z" fill="var(--orange)" />}
+    {corner === 'ring' && <circle cx="320" cy="200" r="46" fill="none" stroke="var(--navy)" stroke-width="3" />}
+    <g transform="translate(22 37) scale(1.15)">
+      <path d={`${run}${shape.d}`} fill="none" stroke="var(--navy)" stroke-width={width} stroke-linejoin="round" />
+      {shape.dots.map(([x, y]) => <circle cx={x} cy={y} r="7.5" fill="var(--cream)" stroke="var(--orange)" stroke-width="4.4" />)}
+    </g>
+  </svg>
+</div>
