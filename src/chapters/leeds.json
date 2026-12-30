@@ -5,7 +5,7 @@
   "finish": "6:30pm",
   "hosts": "Crispin and Kat",
   "intro": "The first StoryTimes. Five evenings in 2027, each on a third Thursday.",
-  "lumaCalendar": null,
+  "lumaCalendar": "cal-zxVM1zwlLAhaaGg",
   "events": [
     { "date": "2027-02-18", "venue": null, "speaker": null, "charity": null, "booking": null },
     { "date": "2027-04-15", "venue": null, "speaker": null, "charity": null, "booking": null },

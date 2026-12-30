@@ -5,14 +5,16 @@ import Todo from '../components/Todo.astro';
 import { chapters, day } from '../data/chapters.js';
 export const getStaticPaths = () => chapters.map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }));
 const { chapter } = Astro.props;
+// An empty Luma calendar says "No upcoming events", so wait until one event has a booking link.
+const showLuma = chapter.lumaCalendar && chapter.events.some((e) => e.booking);
 ---
 <Page chapter={chapter.slug} title={`StoryTimes ${chapter.name}: founder stories about failure`} description={`Founder stories in ${chapter.name}. One honest story about failure, five minutes for a local charity, then the pub.`} heading={`StoryTimes ${chapter.name}`}>
   <p slot="intro" class="lead">{chapter.intro}</p>
   <section class="band"><div class="wrap two">
     <div class="stack">
-      {chapter.lumaCalendar
+      {showLuma
         ? <Fragment><h2>Next event</h2><iframe class="luma" src={`https://luma.com/embed/calendar/${chapter.lumaCalendar}/events?lt=light`} title={`StoryTimes ${chapter.name} events`} loading="lazy"></iframe></Fragment>
-        : <Fragment><NextEvent chapter={chapter} /><p><Todo>This box becomes the live Luma calendar once there is one</Todo></p></Fragment>}
+        : <Fragment><NextEvent chapter={chapter} /><p><Todo>This box becomes the live Luma calendar once the first event is on it</Todo></p></Fragment>}
     </div>
     <div><h2>2027 dates</h2>
       <ul class="dates body">{chapter.events.map((e) => <li data-date={e.date}><b>{day(e.date)}</b><span>{chapter.doors}</span></li>)}</ul>

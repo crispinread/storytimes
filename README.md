@@ -17,7 +17,7 @@ This is the site for storytimes.uk, and everything you need to run one yourself.
 
 - **Colours, type and sizes:** edit `src/styles/tokens.css`. The site and the style guide both change.
 - **An event's venue, storyteller, charity or booking link:** edit the chapter's file and replace `null` with the detail in quotes.
-- **Show a Luma calendar:** in Luma, open the calendar, then **Settings > Embed**. Copy the ID that starts `cal-` and set it as `lumaCalendar` in the chapter's file. New events then appear by themselves.
+- **Show a Luma calendar:** in Luma, open the calendar, then **Settings > Embed**. Copy the ID that starts `cal-` and set it as `lumaCalendar` in the chapter's file. The calendar shows once at least one event in that file has a booking link. After that, new Luma events appear by themselves.
 - **Add a chapter:** copy `src/chapters/leeds.json` and change the details. Its page appears at `/slug/`.
 
 ## Run it
