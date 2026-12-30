@@ -2,6 +2,11 @@ export const domain = 'storytimes.uk';
 export const email = 'hello@storytimes.uk';
 // An email link with the subject filled in.
 export const mailto = (subject) => `mailto:${email}?subject=${encodeURIComponent(subject)}`;
+// The Tally forms people fill in. Edit the questions at tally.so.
+export const forms = {
+  story: 'https://tally.so/r/M1Lryg',
+  chapter: 'https://tally.so/r/laL0Zp',
+};
 // Chapter links go to each chapter's own address, such as leeds.storytimes.uk.
 // Connect a new chapter's address in Cloudflare before you add its file, or set this to false.
 export const subdomainsLive = true;
@@ -11,5 +16,5 @@ export const socials = [
   ['Instagram', 'https://www.instagram.com/storytimesuk/'],
   ['YouTube', 'https://www.youtube.com/@storytimesuk'],
   ['TikTok', 'https://www.tiktok.com/@storytimesuk'],
-  ['Leeds events on Luma', 'https://luma.com/stls1'],
+  ['Luma', 'https://luma.com/stls1'],
 ];

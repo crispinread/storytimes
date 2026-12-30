@@ -16,9 +16,11 @@ This is the site for storytimes.uk, and everything you need to run one yourself.
 ## Change things
 
 - **Colours, type and sizes:** edit `src/styles/tokens.css`. The site and the style guide both change.
-- **The contact address:** edit `email` in `src/data/site.js`. Every email link uses it.
-- **The social links in the footer:** edit `socials` in `src/data/site.js`. Swap in your own, or remove a line to hide it.
-- **An event's venue, storyteller, charity or booking link:** edit the chapter's file and replace `null` with the detail in quotes.
+- **The contact address:** edit `email` in `src/data/site.js`. Every email link uses it. It isn't in the footer, to keep spam down.
+- **The story and chapter forms:** edit the questions in Tally. To use your own forms, change `forms` in `src/data/site.js`.
+- **The social links in the footer:** edit `socials` in `src/data/site.js`. Swap in your own, or remove a line to hide it. The logos are in `src/components/SocialIcon.astro`.
+- **The next event on the homepage:** edit the event in Luma. The name, date, time, venue and booking link all come from the calendar set as `lumaCalendar` in the chapter's file, and changes show within about 15 minutes.
+- **The list of dates on a chapter's page, or an event's booking link there:** edit `events` in the chapter's file.
 - **Show a Luma calendar:** in Luma, open the calendar, then **Settings > Embed**. Copy the ID that starts `cal-` and set it as `lumaCalendar` in the chapter's file. The calendar shows once at least one event in that file has a booking link. After that, new Luma events appear by themselves.
 - **Add a chapter:** copy `src/chapters/leeds.json` and change the details. Its page appears at `/slug/`. Its `poster` and `share` images live in `public/brand`; leave both out to use the main ones.
 

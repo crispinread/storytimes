@@ -3,7 +3,8 @@ import '@fontsource/archivo-black/latin-400.css';
 import '@fontsource-variable/work-sans/wght.css';
 import '../styles/tokens.css';
 import '../styles/site.css';
-import { domain, email, socials } from '../data/site.js';
+import SocialIcon from '../components/SocialIcon.astro';
+import { domain, socials } from '../data/site.js';
 // `chapter` is the slug on a chapter page, which lives at slug.storytimes.uk.
 const { title, description, heading, chapter, share = 'share.jpg' } = Astro.props;
 const canonical = chapter ? `https://${chapter}.${domain}/` : new URL(Astro.url.pathname, Astro.site).href;
@@ -36,20 +37,17 @@ const links = [['/format/', 'Format'], ['/playbook/', 'Playbook'], ['/style/', '
     <slot />
   </main>
   <footer class="site"><div class="wrap">
-    <div><p class="lead">Who you are. Your story. What you learned.</p><p><a href={`mailto:${email}`}>{email}</a></p></div>
-    <ul aria-label="Social channels">{socials.map(([name, href]) => <li><a href={href}>{name}</a></li>)}</ul>
-    <ul><li><a href="https://github.com/crispinread/storytimes">Copy this site on GitHub</a></li><li><a href="/chapters/">Start a chapter</a></li></ul>
+    <div><p class="lead">Who you are. Your story. What you learned.</p></div>
+    <ul class="socials" aria-label="Social channels">{socials.map(([name, href]) => <li><a href={href} aria-label={`StoryTimes on ${name}`}><SocialIcon name={name} /></a></li>)}</ul>
+    <ul>{chapter
+      ? <li><a href="#your-story">Send us your story</a></li>
+      : <Fragment><li><a href="/chapters/">Find a chapter near you</a></li><li><a href="/chapters/#start">Start a chapter</a></li></Fragment>}</ul>
   </div></footer>
   <script>
-    // Moves on to the next event by itself once a date has passed.
+    // Fades dates that have passed.
     const d = new Date(), pad = (n: number) => String(n).padStart(2, '0');
     const now = `${d.getFullYear()}-${pad(d.getMonth() + 1)}-${pad(d.getDate())}`;
-    document.querySelectorAll('main').forEach((m) => {
-      const all = [...m.querySelectorAll<HTMLElement>('[data-next]')];
-      const next = all.find((e) => e.dataset.next! >= now) ?? all.at(-1);
-      all.forEach((e) => { e.hidden = e !== next; });
-      m.querySelectorAll<HTMLElement>('[data-date]').forEach((e) => e.classList.toggle('past', e.dataset.date! < now));
-    });
+    document.querySelectorAll<HTMLElement>('[data-date]').forEach((e) => e.classList.toggle('past', e.dataset.date! < now));
   </script>
 </body>
 </html>

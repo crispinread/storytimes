@@ -1,23 +1,47 @@
 ---
-import Todo from './Todo.astro';
-import { day } from '../data/chapters.js';
+// The next event, straight from the chapter's Luma calendar. Nothing here is typed in by hand.
+// The build fills it in, then the script checks Luma again through worker/index.js on each visit.
+import { nextEvent } from '../data/luma.js';
 import { chapterUrl } from '../data/site.js';
 const { chapter, link = false } = Astro.props;
-const today = new Date().toISOString().slice(0, 10);
-const first = Math.max(0, chapter.events.findIndex((e) => e.date >= today));
+const event = chapter.lumaCalendar
+  ? await nextEvent(chapter.lumaCalendar).catch((err) => { console.warn(`No Luma events for ${chapter.name}: ${err.message}`); return null; })
+  : null;
 ---
-{chapter.events.map((e, i) => (
-  <div class="next" data-next={e.date} hidden={i !== first}>
-    <h2>{day(e.date)}</h2>
+<div class="next" data-luma={chapter.lumaCalendar} data-ends={event?.ends}>
+  <div data-event hidden={!event}>
+    <h2 data-field="date">{event?.date}</h2>
     <dl class="facts">
-      <dt>Time</dt><dd>{chapter.doors} to {chapter.finish}, then the pub</dd>
-      <dt>Where</dt><dd>{e.venue ?? <Todo>Venue in {chapter.name} to be confirmed</Todo>}</dd>
-      <dt>Storyteller</dt><dd>{e.speaker ?? <Todo>To be announced</Todo>}</dd>
-      <dt>Charity</dt><dd>{e.charity ?? <Todo>To be announced</Todo>}</dd>
+      <dt>Event</dt><dd data-field="name">{event?.name}</dd>
+      <dt>Time</dt><dd><span data-field="time">{event?.time}</span>, then the pub</dd>
+      <dt>Where</dt><dd data-field="where">{event?.where}</dd>
     </dl>
     <div class="buttons">
-      {e.booking ? <a class="button" href={e.booking}>Book a place</a> : <Todo>Booking link goes here</Todo>}
+      <a class="button" data-book href={event?.url}>Book a place</a>
       {link && <a class="button" href={chapterUrl(chapter.slug)}>See the {chapter.name} page</a>}
     </div>
   </div>
-))}
+  <div data-empty hidden={!!event}>
+    <h2>Next date coming soon</h2>
+    {link && <div class="buttons"><a class="button" href={chapterUrl(chapter.slug)}>See the {chapter.name} page</a></div>}
+  </div>
+</div>
+<script>
+  document.querySelectorAll<HTMLElement>('[data-luma]').forEach(async (box) => {
+    const show = (on: boolean) => {
+      box.querySelector<HTMLElement>('[data-event]')!.hidden = !on;
+      box.querySelector<HTMLElement>('[data-empty]')!.hidden = on;
+    };
+    if (box.dataset.ends && new Date(box.dataset.ends) < new Date()) show(false);
+    // The dev server asks Luma on every page load, and has no worker to ask.
+    if (import.meta.env.DEV) return;
+    const res = await fetch(`/luma/${box.dataset.luma}.json`).catch(() => null);
+    if (!res?.ok) return;
+    const event = await res.json();
+    if (event) {
+      box.querySelectorAll<HTMLElement>('[data-field]').forEach((el) => { el.textContent = event[el.dataset.field!]; });
+      box.querySelector<HTMLAnchorElement>('[data-book]')!.href = event.url;
+    }
+    show(!!event);
+  });
+</script>

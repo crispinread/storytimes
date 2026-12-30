@@ -1,7 +1,7 @@
 ---
 import Page from '../layouts/Page.astro';
 import NextEvent from '../components/NextEvent.astro';
-import { mailto } from '../data/site.js';
+import { forms, mailto } from '../data/site.js';
 import Todo from '../components/Todo.astro';
 import { chapters, day } from '../data/chapters.js';
 export const getStaticPaths = () => chapters.map((chapter) => ({ params: { chapter: chapter.slug }, props: { chapter } }));
@@ -21,10 +21,10 @@ const showLuma = chapter.lumaCalendar && chapter.events.some((e) => e.booking);
       <ul class="dates body">{chapter.events.map((e) => <li data-date={e.date}><b>{day(e.date)}</b><span>{chapter.doors}</span></li>)}</ul>
     </div>
   </div></section>
-  <section class="band navy"><div class="wrap two">
+  <section class="band navy" id="your-story"><div class="wrap two">
     <div class="stack"><h2>Tell your story</h2>
       <p>You don't need a big name or any practice at speaking. You get three slides, 20 to 25 minutes and plenty of help. Tell us in a few sentences what your story is and what someone would take from it.</p>
-      <div class="buttons"><a class="button" href={mailto(`A story for StoryTimes ${chapter.name}`)}>Email us your story</a></div></div>
+      <div class="buttons"><a class="button" href={forms.story}>Send us your story</a></div></div>
     <div class="stack"><h2>Put a charity forward</h2>
       <p>We look for small charities in and around {chapter.name}. It can be your own, or one you think more people should know about.</p>
       <div class="buttons"><a class="button" href={mailto(`A charity for StoryTimes ${chapter.name}`)}>Suggest a charity</a></div></div>
