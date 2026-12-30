@@ -6,6 +6,7 @@ summary: Some of these stories still hurt.
 
 ### Before
 
+- Tell them they can leave things out or change their mind, up to and including on the night.
 - Ask if there's anything they don't want to be asked about, and keep that promise in the Q&A.
 - Settle in writing whether the story can be shared. See [filming and sharing](#filming-and-sharing).
 - Agree a signal they can give you if they want to stop.
