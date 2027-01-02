@@ -22,6 +22,7 @@ const inChapters = chapter || here('/chapters/');
   <meta name="description" content={description}>
   <link rel="canonical" href={canonical}>
   <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <meta property="og:site_name" content="StoryTimes UK">
   <meta property="og:title" content={title}>
   <meta property="og:description" content={description}>
   <meta property="og:url" content={canonical}>
@@ -32,7 +33,7 @@ const inChapters = chapter || here('/chapters/');
 </head>
 <body>
   <header class="site"><div class="wrap">
-    <a class="wordmark" href={chapter ? `https://${domain}/` : '/'}>StoryTimes</a>
+    <a class="wordmark" href={chapter ? `https://${domain}/` : '/'}>StoryTimes UK</a>
     <nav aria-label="Main"><ul>
       {links.map(([href, text]) => <li><a href={href} aria-current={here(href)}>{text}</a></li>)}
       <li>
